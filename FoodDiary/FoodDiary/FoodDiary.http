@@ -1,0 +1,6 @@
+@FoodDiary_HostAddress = http://localhost:5254
+
+GET {{FoodDiary_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
