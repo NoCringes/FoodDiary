@@ -1,0 +1,28 @@
+[
+  {
+    "ContainingType": "FoodDiary.Controllers.CalculatorController",
+    "Method": "CalculatePortion",
+    "RelativePath": "api/Calculator/portion",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "FoodDiary.DTOs.CalculateRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "FoodDiary.DTOs.CalculateResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  }
+]

@@ -1,5 +1,6 @@
 using FoodDiary.Data;
 using Microsoft.EntityFrameworkCore;
+using FoodDiary.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,6 +10,10 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(builder
 
 //добавлнеие контроллеров
 builder.Services.AddControllers();
+
+//добавление сервиса
+builder.Services.AddScoped<NutritionCalculatorService>();
+
 
 //создание политики безопасности для следующих лаб
 builder.Services.AddCors(options =>
