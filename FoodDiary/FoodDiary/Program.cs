@@ -1,3 +1,7 @@
+
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 using FoodDiary.Data;
 using Microsoft.EntityFrameworkCore;
 using FoodDiary.Services;
@@ -11,8 +15,37 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(builder
 //добавлнеие контроллеров
 builder.Services.AddControllers();
 
+//настрйока jswt
+var jwtSettings = builder.Configuration.GetSection("Jwt");
+var key = Encoding.ASCII.GetBytes(jwtSettings["Key"]!);
+
+
+
 //добавление сервиса
 builder.Services.AddScoped<NutritionCalculatorService>();
+builder.Services.AddScoped<AuthService>();
+
+
+//
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
+        ValidIssuer = jwtSettings["Issuer"],
+        ValidAudience = jwtSettings["Audience"],
+        IssuerSigningKey = new SymmetricSecurityKey(key)
+    };
+});
+
 
 
 //создание политики безопасности для следующих лаб
@@ -27,9 +60,12 @@ builder.Services.AddCors(options =>
 //сборка
 var app  = builder.Build();
 
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
 //middleware 
 app.UseCors("AllowAll");
 app.UseHttpsRedirection();
+app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 

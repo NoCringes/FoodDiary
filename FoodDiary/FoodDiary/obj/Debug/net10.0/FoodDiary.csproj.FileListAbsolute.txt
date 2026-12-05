@@ -135,3 +135,13 @@ D:\code\FoodDiary\FoodDiary\FoodDiary\obj\Debug\net10.0\FoodDiary.pdb
 D:\code\FoodDiary\FoodDiary\FoodDiary\obj\Debug\net10.0\FoodDiary.genruntimeconfig.cache
 D:\code\FoodDiary\FoodDiary\FoodDiary\obj\Debug\net10.0\ref\FoodDiary.dll
 D:\code\FoodDiary\FoodDiary\FoodDiary\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+D:\code\FoodDiary\FoodDiary\FoodDiary\bin\Debug\net10.0\BCrypt-Net-Next.dll
+D:\code\FoodDiary\FoodDiary\FoodDiary\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\code\FoodDiary\FoodDiary\FoodDiary\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
+D:\code\FoodDiary\FoodDiary\FoodDiary\bin\Debug\net10.0\Microsoft.IdentityModel.Abstractions.dll
+D:\code\FoodDiary\FoodDiary\FoodDiary\bin\Debug\net10.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\code\FoodDiary\FoodDiary\FoodDiary\bin\Debug\net10.0\Microsoft.IdentityModel.Logging.dll
+D:\code\FoodDiary\FoodDiary\FoodDiary\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.dll
+D:\code\FoodDiary\FoodDiary\FoodDiary\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\code\FoodDiary\FoodDiary\FoodDiary\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
+D:\code\FoodDiary\FoodDiary\FoodDiary\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
