@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "D:\\code\\FoodDiary\\FoodDiary\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|d:\\code\\fooddiary\\fooddiary\\fooddiary\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|solutionrelative:fooddiary\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|d:\\code\\fooddiary\\fooddiary\\fooddiary\\dtos\\addentryrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|solutionrelative:fooddiary\\dtos\\addentryrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|d:\\code\\fooddiary\\fooddiary\\fooddiary\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|solutionrelative:fooddiary\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|d:\\code\\fooddiary\\fooddiary\\fooddiary\\controllers\\diarycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|solutionrelative:fooddiary\\controllers\\diarycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|d:\\code\\fooddiary\\fooddiary\\fooddiary\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|solutionrelative:fooddiary\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|d:\\code\\fooddiary\\fooddiary\\fooddiary\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -23,12 +27,16 @@
       "RelativeMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|solutionrelative:fooddiary\\controllers\\calculatorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|d:\\code\\fooddiary\\fooddiary\\fooddiary\\dtos\\registerrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|solutionrelative:fooddiary\\dtos\\registerrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|d:\\code\\fooddiary\\fooddiary\\fooddiary\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|solutionrelative:fooddiary\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|d:\\code\\fooddiary\\fooddiary\\fooddiary\\dtos\\loginrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|solutionrelative:fooddiary\\dtos\\loginrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|d:\\code\\fooddiary\\fooddiary\\fooddiary\\dtos\\registerrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|solutionrelative:fooddiary\\dtos\\registerrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,7 +46,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 10,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
@@ -66,7 +74,34 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
+              "Title": "AddEntryRequest.cs",
+              "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\DTOs\\AddEntryRequest.cs",
+              "RelativeDocumentMoniker": "FoodDiary\\DTOs\\AddEntryRequest.cs",
+              "ToolTip": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\DTOs\\AddEntryRequest.cs",
+              "RelativeToolTip": "FoodDiary\\DTOs\\AddEntryRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T09:58:33.066Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DiaryController.cs",
+              "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Controllers\\DiaryController.cs",
+              "RelativeDocumentMoniker": "FoodDiary\\Controllers\\DiaryController.cs",
+              "ToolTip": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Controllers\\DiaryController.cs",
+              "RelativeToolTip": "FoodDiary\\Controllers\\DiaryController.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAkwFcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T09:46:25.499Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Program.cs",
               "RelativeDocumentMoniker": "FoodDiary\\Program.cs",
@@ -75,12 +110,11 @@
               "ViewState": "AgIAABEAAAAAAAAAAAAwwDQAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T15:29:59.828Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "appsettings.json",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\appsettings.json",
               "RelativeDocumentMoniker": "FoodDiary\\appsettings.json",
@@ -89,12 +123,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
               "WhenOpened": "2026-12-04T15:26:34.999Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "CalculatorController.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Controllers\\CalculatorController.cs",
               "RelativeDocumentMoniker": "FoodDiary\\Controllers\\CalculatorController.cs",
@@ -107,54 +140,52 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 6,
               "Title": "AuthController.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Controllers\\AuthController.cs",
               "RelativeDocumentMoniker": "FoodDiary\\Controllers\\AuthController.cs",
               "ToolTip": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Controllers\\AuthController.cs",
               "RelativeToolTip": "FoodDiary\\Controllers\\AuthController.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAowCMAAAAbAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABEAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T14:35:53.29Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "AuthService.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Services\\AuthService.cs",
               "RelativeDocumentMoniker": "FoodDiary\\Services\\AuthService.cs",
               "ToolTip": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Services\\AuthService.cs",
               "RelativeToolTip": "FoodDiary\\Services\\AuthService.cs",
-              "ViewState": "AgIAADIAAAAAAAAAAAAuwEIAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACgAAAAAAAAAAAAkwEEAAABCAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T14:15:12.686Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "LoginRequest.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\DTOs\\LoginRequest.cs",
               "RelativeDocumentMoniker": "FoodDiary\\DTOs\\LoginRequest.cs",
               "ToolTip": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\DTOs\\LoginRequest.cs",
               "RelativeToolTip": "FoodDiary\\DTOs\\LoginRequest.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T14:14:43.158Z",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 8,
               "Title": "RegisterRequest.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\DTOs\\RegisterRequest.cs",
               "RelativeDocumentMoniker": "FoodDiary\\DTOs\\RegisterRequest.cs",
               "ToolTip": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\DTOs\\RegisterRequest.cs",
               "RelativeToolTip": "FoodDiary\\DTOs\\RegisterRequest.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T14:13:30.036Z",
               "OwnerCaption": "%2"

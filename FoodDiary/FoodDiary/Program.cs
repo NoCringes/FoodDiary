@@ -15,7 +15,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(builder
 //добавлнеие контроллеров
 builder.Services.AddControllers();
 
-//настрйока jswt
+//настрйока jwt
 var jwtSettings = builder.Configuration.GetSection("Jwt");
 var key = Encoding.ASCII.GetBytes(jwtSettings["Key"]!);
 
