@@ -21,9 +21,11 @@ var key = Encoding.ASCII.GetBytes(jwtSettings["Key"]!);
 
 
 
-//добавление сервиса
+//добавление сервисов
 builder.Services.AddScoped<NutritionCalculatorService>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<AnalyticsService>();
+
 
 
 //
