@@ -1,14 +1,13 @@
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
+WORKDIR /app
+EXPOSE 8080
+
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-
-# Теперь мы копируем csproj прямо из корня контекста
 COPY ["FoodDiary.csproj", "./"]
 RUN dotnet restore "./FoodDiary.csproj"
-
-# Копируем всё остальное
 COPY . .
-# Собираем проект (он тоже в корне)
 RUN dotnet build "./FoodDiary.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
