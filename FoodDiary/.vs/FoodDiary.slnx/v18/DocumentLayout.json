@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "D:\\code\\FoodDiary\\FoodDiary\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|d:\\code\\fooddiary\\fooddiary\\fooddiary\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|solutionrelative:fooddiary\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|d:\\code\\fooddiary\\fooddiary\\fooddiary\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|solutionrelative:fooddiary\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|d:\\code\\fooddiary\\fooddiary\\fooddiary\\dtos\\loginrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|solutionrelative:fooddiary\\dtos\\loginrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -29,10 +37,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|d:\\code\\fooddiary\\fooddiary\\fooddiary\\services\\analyticsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|solutionrelative:fooddiary\\services\\analyticsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|d:\\code\\fooddiary\\fooddiary\\fooddiary\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|solutionrelative:fooddiary\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{AD93751B-60B5-98CB-CFD6-C7634EAA85E7}|FoodDiary\\FoodDiary.csproj|d:\\code\\fooddiary\\fooddiary\\fooddiary\\fooddiary.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
@@ -87,6 +91,20 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\appsettings.json",
+              "RelativeDocumentMoniker": "FoodDiary\\appsettings.json",
+              "ToolTip": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\appsettings.json",
+              "RelativeToolTip": "FoodDiary\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-11T13:50:18.148Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "LoginRequest.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\DTOs\\LoginRequest.cs",
               "RelativeDocumentMoniker": "FoodDiary\\DTOs\\LoginRequest.cs",
@@ -100,7 +118,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "DiaryController.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Controllers\\DiaryController.cs",
               "RelativeDocumentMoniker": "FoodDiary\\Controllers\\DiaryController.cs",
@@ -113,7 +131,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "CalculatorController.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Controllers\\CalculatorController.cs",
               "RelativeDocumentMoniker": "FoodDiary\\Controllers\\CalculatorController.cs",
@@ -126,7 +144,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "AuthController.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Controllers\\AuthController.cs",
               "RelativeDocumentMoniker": "FoodDiary\\Controllers\\AuthController.cs",
@@ -139,7 +157,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "AnalyticsController.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Controllers\\AnalyticsController.cs",
               "RelativeDocumentMoniker": "FoodDiary\\Controllers\\AnalyticsController.cs",
@@ -152,7 +170,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "AnalyticsService.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Services\\AnalyticsService.cs",
               "RelativeDocumentMoniker": "FoodDiary\\Services\\AnalyticsService.cs",
@@ -165,7 +183,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "ProfileController.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Controllers\\ProfileController.cs",
               "RelativeDocumentMoniker": "FoodDiary\\Controllers\\ProfileController.cs",
@@ -178,7 +196,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "FoodDiary.http",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\FoodDiary.http",
               "RelativeDocumentMoniker": "FoodDiary\\FoodDiary.http",
@@ -191,20 +209,21 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 1,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Program.cs",
               "RelativeDocumentMoniker": "FoodDiary\\Program.cs",
               "ToolTip": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Program.cs",
               "RelativeToolTip": "FoodDiary\\Program.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAAABcAAAAVAAAAAAAAAA==",
+              "ViewState": "AgIAACcAAAAAAAAAAAAqwFMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-10T16:35:40.562Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "FoodEntry.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\Models\\FoodEntry.cs",
               "RelativeDocumentMoniker": "FoodDiary\\Models\\FoodEntry.cs",
@@ -217,7 +236,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "CalculateResponse.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\DTOs\\CalculateResponse.cs",
               "RelativeDocumentMoniker": "FoodDiary\\DTOs\\CalculateResponse.cs",
@@ -230,7 +249,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "AddEntryRequest.cs",
               "DocumentMoniker": "D:\\code\\FoodDiary\\FoodDiary\\FoodDiary\\DTOs\\AddEntryRequest.cs",
               "RelativeDocumentMoniker": "FoodDiary\\DTOs\\AddEntryRequest.cs",

@@ -134,7 +134,6 @@ D:\code\FoodDiary\FoodDiary\FoodDiary\obj\Debug\net10.0\refint\FoodDiary.dll
 D:\code\FoodDiary\FoodDiary\FoodDiary\obj\Debug\net10.0\FoodDiary.pdb
 D:\code\FoodDiary\FoodDiary\FoodDiary\obj\Debug\net10.0\FoodDiary.genruntimeconfig.cache
 D:\code\FoodDiary\FoodDiary\FoodDiary\obj\Debug\net10.0\ref\FoodDiary.dll
-D:\code\FoodDiary\FoodDiary\FoodDiary\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 D:\code\FoodDiary\FoodDiary\FoodDiary\bin\Debug\net10.0\BCrypt-Net-Next.dll
 D:\code\FoodDiary\FoodDiary\FoodDiary\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
 D:\code\FoodDiary\FoodDiary\FoodDiary\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
