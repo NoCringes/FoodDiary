@@ -8,4 +8,3 @@ build:
   skip: false
 run:
   containerPort: 8080
-  args: --urls "http://0.0.0.0:8080"
