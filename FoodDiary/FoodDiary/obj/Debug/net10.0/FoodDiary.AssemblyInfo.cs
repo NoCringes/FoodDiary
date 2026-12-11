@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FoodDiary")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4b6a0ffb458c209f5384669fd0637e12b9152b68")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8710742ff0c48afc54c0bb1e37bc05eb46c7b994")]
 [assembly: System.Reflection.AssemblyProductAttribute("FoodDiary")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FoodDiary")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
