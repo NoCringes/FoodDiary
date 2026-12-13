@@ -5,6 +5,7 @@ using System.Text;
 using FoodDiary.Data;
 using Microsoft.EntityFrameworkCore;
 using FoodDiary.Services;
+using Microsoft.OpenApi;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -25,6 +26,38 @@ var key = Encoding.ASCII.GetBytes(jwtSettings["Key"]!);
 builder.Services.AddScoped<NutritionCalculatorService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<AnalyticsService>();
+
+
+//Swagger
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "FoodDiary API",
+        Version = "v1",
+        Description = "API для сервиса-дневника питания."
+    });
+
+    //Определяем схему безопасности
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Введите JWT-токен"
+    });
+
+    options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecuritySchemeReference("Bearer", document),
+            new List<string>()
+        }
+    });
+});
+
 
 
 
@@ -71,6 +104,8 @@ AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
 
 
+
+
 //автомиграция
 // using (var scope = app.Services.CreateScope())
 // {
@@ -80,7 +115,16 @@ AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
 //middleware 
 app.UseCors("AllowAll");
-app.UseHttpsRedirection();
+
+//swagger
+app.UseSwagger();
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "FoodDiary API v1");
+});
+
+//app.UseHttpsRedirection();
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
