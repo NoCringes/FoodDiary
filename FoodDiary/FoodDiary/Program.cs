@@ -26,6 +26,9 @@ var key = Encoding.ASCII.GetBytes(jwtSettings["Key"]!);
 builder.Services.AddScoped<NutritionCalculatorService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<AnalyticsService>();
+builder.Services.AddScoped<OpenFoodFactsService>();
+
+builder.Services.AddHttpClient();
 
 
 //Swagger

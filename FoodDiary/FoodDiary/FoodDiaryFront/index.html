@@ -1,0 +1,315 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodDiary - Твой дневник питания</title>
+    <!-- Подключаем Bootstrap для красоты -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .card {
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .product-item {
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+            .product-item:hover {
+                background-color: #e9ecef;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">🥗 FoodDiary</h1>
+
+        <!-- БЛОК АВТОРИЗАЦИИ -->
+        <div id="authBlock" class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card">
+                    <div class="card-header">Вход / Регистрация</div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label>Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="test@test.com">
+                        </div>
+                        <div class="mb-3">
+                            <label>Пароль</label>
+                            <input type="password" id="password" class="form-control" placeholder="12345">
+                        </div>
+                        <button class="btn btn-primary w-100 mb-2" onclick="login()">Войти</button>
+                        <button class="btn btn-outline-secondary w-100" onclick="register()">Зарегистрироваться</button>
+                        <div id="authError" class="text-danger mt-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- БЛОК ПРИЛОЖЕНИЯ (Скрыт до входа) -->
+        <div id="appBlock" class="hidden">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3>Привет, <span id="userEmail"></span>!</h3>
+                <button class="btn btn-danger btn-sm" onclick="logout()">Выйти</button>
+            </div>
+
+            <div class="row">
+                <!-- ЛЕВАЯ КОЛОНКА: ПОИСК И ДОБАВЛЕНИЕ -->
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">Поиск продукта</div>
+                        <div class="card-body">
+                            <div class="input-group mb-3">
+                                <input type="text" id="searchQuery" class="form-control" placeholder="Например: гречка">
+                                <button class="btn btn-primary" onclick="searchProducts()">Найти</button>
+                            </div>
+                            <div id="searchResults" class="list-group"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ПРАВАЯ КОЛОНКА: ДНЕВНИК И АНАЛИТИКА -->
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">Мой дневник на сегодня</div>
+                        <div class="card-body">
+                            <div id="diaryList">Загрузка...</div>
+                            <hr>
+                            <h5>Итого за день:</h5>
+                            <div id="dailyStats">Ккал: 0 | Б: 0 | Ж: 0 | У: 0</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Норма КБЖУ</div>
+                        <div class="card-body" id="normBlock">Загрузка...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Базовый URL твоего API (можешь заменить на локальный, если тестируешь локально)
+    const API_URL = 'https://fooddiary-karasenko-daniil.msk1.amvera.tech/api';
+    let token = localStorage.getItem('token');
+
+    // ================= АВТОРИЗАЦИЯ =================
+    async function register() {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        const res = await fetch(`${API_URL}/auth/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+
+        if (res.ok) {
+            alert('Регистрация успешна! Теперь войдите.');
+        } else {
+            document.getElementById('authError').innerText = 'Ошибка регистрации (возможно, email занят)';
+        }
+    }
+
+    async function login() {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        const res = await fetch(`${API_URL}/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+
+        if (res.ok) {
+            const data = await res.json();
+            token = data.token;
+            localStorage.setItem('token', token);
+            localStorage.setItem('email', email);
+            showApp();
+        } else {
+            document.getElementById('authError').innerText = 'Неверный email или пароль';
+        }
+    }
+
+    function logout() {
+        localStorage.removeItem('token');
+        localStorage.removeItem('email');
+        location.reload();
+    }
+
+    function showApp() {
+        document.getElementById('authBlock').classList.add('hidden');
+        document.getElementById('appBlock').classList.remove('hidden');
+        document.getElementById('userEmail').innerText = localStorage.getItem('email');
+        loadDiary();
+        loadNorm();
+    }
+
+    // Если токен уже есть при загрузке страницы — сразу показываем приложение
+    if (token) showApp();
+
+    // ================= ПОИСК ПРОДУКТОВ =================
+    async function searchProducts() {
+        const query = document.getElementById('searchQuery').value;
+        const resultsDiv = document.getElementById('searchResults');
+        resultsDiv.innerHTML = '<div class="text-muted">Поиск...</div>';
+
+        try {
+            const res = await fetch(`${API_URL}/products/search?query=${query}`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+
+            if (!res.ok) throw new Error('Ошибка поиска');
+
+            const products = await res.json();
+            resultsDiv.innerHTML = '';
+
+            products.forEach(p => {
+                const item = document.createElement('button');
+                item.className = 'list-group-item list-group-item-action product-item';
+                item.innerHTML = `<strong>${p.name}</strong> <br> <small>${p.kcal100g} ккал / 100г</small>`;
+                // При клике на продукт спрашиваем вес и добавляем
+                item.onclick = () => addToDiary(p.id, p.name);
+                resultsDiv.appendChild(item);
+            });
+        } catch (e) {
+            resultsDiv.innerHTML = `<div class="text-danger">Ошибка: ${e.message}</div>`;
+        }
+    }
+
+    // ================= ДНЕВНИК =================
+    async function addToDiary(productId, productName) {
+        const weight = prompt(`Сколько грамм ${productName} вы съели?`, '100');
+        if (!weight) return;
+
+        const res = await fetch(`${API_URL}/diary`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                productId: productId,
+                weight: parseFloat(weight),
+                date: new Date().toISOString()
+            })
+        });
+
+        if (res.ok) {
+            alert('Добавлено в дневник!');
+            loadDiary(); // Обновляем список
+        } else {
+            alert('Ошибка добавления');
+        }
+    }
+
+    async function loadDiary() {
+        const res = await fetch(`${API_URL}/diary`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        if (res.ok) {
+            const entries = await res.json();
+            const list = document.getElementById('diaryList');
+            list.innerHTML = '';
+
+            let totalKcal = 0, totalP = 0, totalF = 0, totalC = 0;
+
+            if (entries.length === 0) {
+                list.innerHTML = '<div class="text-muted">Сегодня еще ничего не съедено.</div>';
+            }
+
+            entries.forEach(e => {
+                totalKcal += e.totalKcal;
+                totalP += e.totalProtein;
+                totalF += e.totalFat;
+                totalC += e.totalCarbs;
+
+                const div = document.createElement('div');
+                div.className = 'border-bottom mb-2 pb-2';
+                div.innerHTML = `
+                    <strong>${e.product.name}</strong> (${e.weight}г)
+                    - ${e.totalKcal.toFixed(0)} ккал
+                    <button class="btn btn-sm btn-outline-danger float-end" onclick="deleteEntry(${e.id})">✖</button>
+                `;
+                list.appendChild(div);
+            });
+
+            document.getElementById('dailyStats').innerHTML = `
+                <strong>Ккал: ${totalKcal.toFixed(0)}</strong> | Б: ${totalP.toFixed(1)} | Ж: ${totalF.toFixed(1)} | У: ${totalC.toFixed(1)}
+            `;
+        }
+    }
+
+    async function deleteEntry(id) {
+        if (!confirm('Удалить запись?')) return;
+        const res = await fetch(`${API_URL}/diary/${id}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (res.ok) loadDiary();
+    }
+
+    // ================= НОРМА =================
+    async function loadNorm() {
+        const res = await fetch(`${API_URL}/analytics/norm`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        if (res.ok) {
+            const norm = await res.json();
+            document.getElementById('normBlock').innerHTML = `
+                <div>Калории: <strong>${norm.kcal}</strong></p>
+                <div>Белки: <strong>${norm.protein} г</strong></div>
+                <div>Жиры: <strong>${norm.fat} г</strong></div>
+                <div>Углеводы: <strong>${norm.carbs} г</strong></div>
+            `;
+        } else {
+            document.getElementById('normBlock').innerHTML = `
+                <div class="text-muted">Профиль не заполнен.
+                <a href="#" onclick="createProfile()">Заполнить профиль</a></div>
+            `;
+        }
+    }
+
+    // Создание профиля (если его нет)
+    async function createProfile() {
+        const weight = prompt('Ваш вес (кг):', '70');
+        const height = prompt('Ваш рост (см):', '175');
+        const age = prompt('Ваш возраст:', '25');
+        const gender = prompt('Пол (male/female):', 'male');
+        const goal = prompt('Цель (lose/gain/maintain):', 'lose');
+        const activityLevel = prompt('Уровень активности (1.2 - 1.9):', '1.375');
+
+        const res = await fetch(`${API_URL}/profile`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ weight, height, age, gender, goal, activityLevel })
+        });
+
+        if (res.ok) {
+            alert('Профиль создан!');
+            loadNorm();
+        } else {
+            alert('Ошибка создания профиля');
+        }
+    }
+    </script>
+</body>
+</html>
