@@ -1,4 +1,5 @@
 ﻿using FoodDiary.Data;
+using FoodDiary.DTOs;
 using FoodDiary.Models;
 using FoodDiary.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -21,64 +22,110 @@ namespace FoodDiary.Controllers
             _offService = offService;
         }
 
-        // GET: api/products/search?query=продукт
+        // GET: api/products/search?query=продукт&forceRefresh=false
         [HttpGet("search")]
-        public async Task<ActionResult<IEnumerable<CachedProduct>>> SearchProducts([FromQuery] string query)
+        public async Task<ActionResult<ProductSearchResponseDto>> SearchProducts(
+            [FromQuery] string query,
+            [FromQuery] bool forceRefresh = false)
         {
             if (string.IsNullOrWhiteSpace(query))
-                return BadRequest("Введите название продукта");
+                return BadRequest(new { message = "Введите название продукта" });
 
-            //Ищем в кэше (базе)
-            var cachedProducts = await _context.CachedProducts
-                .Where(p => p.Name.ToLower().Contains(query.ToLower()))
-                .Take(10)
-                .ToListAsync();
+            var trimmedQuery = query.Trim();
+            var normalizedQuery = trimmedQuery.ToLower();
 
-            if (cachedProducts.Any())
+            // Сначала проверяем локальный кэш (если не запрошено принудительное обновление из OFF)
+            if (!forceRefresh)
             {
-                return Ok(cachedProducts); // Нашли в кэше — быстро отдаем
+                var cachedProducts = await _context.CachedProducts
+                    .Where(p => p.Name.ToLower().Contains(normalizedQuery))
+                    .Take(15)
+                    .ToListAsync();
+
+                if (cachedProducts.Any())
+                {
+                    return Ok(new ProductSearchResponseDto
+                    {
+                        Source = "cache",
+                        Products = cachedProducts
+                    });
+                }
             }
 
-            //Если в кэше пусто — идем в Open Food Facts
+            // Идем во внешний API Open Food Facts
             try
             {
-                var offProducts = await _offService.SearchProductsAsync(query);
+                var offProducts = await _offService.SearchProductsAsync(trimmedQuery);
 
                 if (!offProducts.Any())
-                    return NotFound("Продукты не найдены");
+                    return NotFound(new { message = "Продукты не найдены" });
 
-                //Сохраняем найденные продукты в кэш
+                // Дедуплицируем по названию (без учета регистра), чтобы не плодить дубли в БД
+                var distinctOff = offProducts
+                    .GroupBy(p => p.ProductName.Trim().ToLower())
+                    .Select(g => g.First())
+                    .ToList();
+
+                var lowerNames = distinctOff
+                    .Select(p => p.ProductName.Trim().ToLower())
+                    .ToList();
+
+                var existingProducts = await _context.CachedProducts
+                    .Where(p => lowerNames.Contains(p.Name.ToLower()))
+                    .ToListAsync();
+
+                var existingByName = existingProducts
+                    .GroupBy(p => p.Name.Trim().ToLower())
+                    .ToDictionary(g => g.Key, g => g.First());
+
                 var newProducts = new List<CachedProduct>();
-                foreach (var offProduct in offProducts)
+                var resultProducts = new List<CachedProduct>();
+
+                foreach (var offProduct in distinctOff)
                 {
+                    var key = offProduct.ProductName.Trim().ToLower();
+                    if (existingByName.TryGetValue(key, out var existing))
+                    {
+                        resultProducts.Add(existing);
+                        continue;
+                    }
+
                     var product = new CachedProduct
                     {
-                        Name = offProduct.ProductName,
-                        Kcal100g = offProduct.Nutriments.EnergyKcal100g ?? 0,
+                        Name = offProduct.ProductName.Trim(),
+                        Kcal100g = offProduct.Nutriments!.EnergyKcal100g ?? 0,
                         Protein100g = offProduct.Nutriments.Proteins100g ?? 0,
                         Fat100g = offProduct.Nutriments.Fat100g ?? 0,
                         Carbs100g = offProduct.Nutriments.Carbohydrates100g ?? 0
                     };
+
                     newProducts.Add(product);
+                    resultProducts.Add(product);
                 }
 
-                _context.CachedProducts.AddRange(newProducts);
-                await _context.SaveChangesAsync();
+                if (newProducts.Any())
+                {
+                    _context.CachedProducts.AddRange(newProducts);
+                    await _context.SaveChangesAsync();
+                }
 
-                return Ok(newProducts);
+                return Ok(new ProductSearchResponseDto
+                {
+                    Source = "openfoodfacts",
+                    Products = resultProducts
+                });
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
             {
-                // Если внешний сервис недоступен, возвращаем ошибку
-                return StatusCode(500, $"Ошибка при запросе к Open Food Facts: {ex.Message}");
+                return StatusCode(503, new { message = "Сервис Open Food Facts временно недоступен. Попробуйте позже." });
             }
         }
 
-        // GET: api/products (получить все продукты из кэша - для теста)
+        // GET: api/products (получить все продукты из кэша)
         [HttpGet]
         public async Task<ActionResult<IEnumerable<CachedProduct>>> GetCachedProducts()
         {
-            return await _context.CachedProducts.ToListAsync();
+            return await _context.CachedProducts.OrderBy(p => p.Name).ToListAsync();
         }
     }
 }

@@ -5,7 +5,7 @@ namespace FoodDiary.DTOs
     public class OpenFoodFactsResponse
     {
         [JsonPropertyName("products")]
-        public List<OffProduct> Products { get; set; } = new();
+        public List<OffProduct>? Products { get; set; }
     }
 
     public class OffProduct
@@ -14,7 +14,7 @@ namespace FoodDiary.DTOs
         public string ProductName { get; set; } = string.Empty;
 
         [JsonPropertyName("nutriments")]
-        public Nutriments Nutriments { get; set; } = new();
+        public Nutriments? Nutriments { get; set; }
     }
 
     public class Nutriments

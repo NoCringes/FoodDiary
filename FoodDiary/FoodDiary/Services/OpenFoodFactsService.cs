@@ -14,21 +14,21 @@ namespace FoodDiary.Services
 
         public async Task<List<OffProduct>> SearchProductsAsync(string query)
         {
-            // Формируем URL для поиска. Ищем по названию, просим только нужные поля (чтобы ответ был быстрее)
-            var url = $"https://world.openfoodfacts.org/cgi/search.pl?search_terms={query}&search_simple=1&action=process&json=1&page_size=10&fields=product_name,nutriments";
+            var encodedQuery = Uri.EscapeDataString(query.Trim());
+            var url = $"https://world.openfoodfacts.org/cgi/search.pl?search_terms={encodedQuery}&search_simple=1&action=process&json=1&page_size=10&fields=product_name,nutriments";
 
-            var response = await _httpClient.GetAsync(url);
-            response.EnsureSuccessStatusCode(); // Если ошибка (404, 500), выбросит исключение
+            using var response = await _httpClient.GetAsync(url);
+            response.EnsureSuccessStatusCode();
 
             var jsonString = await response.Content.ReadAsStringAsync();
 
-            // Парсим JSON в наши DTO
             var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
             var offResponse = JsonSerializer.Deserialize<OpenFoodFactsResponse>(jsonString, options);
 
-            // Фильтруем продукты без калорий (они нам не нужны)
-            var validProducts = offResponse?.Products
-                .Where(p => p.Nutriments.EnergyKcal100g.HasValue
+            var validProducts = offResponse?.Products?
+                .Where(p => p != null
+                         && p.Nutriments != null
+                         && p.Nutriments.EnergyKcal100g.HasValue
                          && p.Nutriments.Proteins100g.HasValue
                          && p.Nutriments.Fat100g.HasValue
                          && p.Nutriments.Carbohydrates100g.HasValue

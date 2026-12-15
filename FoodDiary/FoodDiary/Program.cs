@@ -1,37 +1,51 @@
-
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
-using System.Text;
 using FoodDiary.Data;
-using Microsoft.EntityFrameworkCore;
 using FoodDiary.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using System.Text;
 
+// Должно устанавливаться до инициализации DbContext / Npgsql
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
 var builder = WebApplication.CreateBuilder(args);
 
-//Подключение к PostgreSQL
-builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+// Подключение к PostgreSQL
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException("Connection string 'DefaultConnection' is not configured.");
+}
 
-//добавлнеие контроллеров
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(connectionString));
+
+// Контроллеры
 builder.Services.AddControllers();
 
-//настрйока jwt
+// Настройка JWT
 var jwtSettings = builder.Configuration.GetSection("Jwt");
-var key = Encoding.ASCII.GetBytes(jwtSettings["Key"]!);
+var jwtKey = jwtSettings["Key"];
+if (string.IsNullOrWhiteSpace(jwtKey))
+{
+    throw new InvalidOperationException("JWT signing key 'Jwt:Key' is not configured.");
+}
 
+var key = Encoding.UTF8.GetBytes(jwtKey);
 
-
-//добавление сервисов
+// Сервисы
 builder.Services.AddScoped<NutritionCalculatorService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<AnalyticsService>();
-builder.Services.AddScoped<OpenFoodFactsService>();
 
-builder.Services.AddHttpClient();
+builder.Services.AddHttpClient<OpenFoodFactsService>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(15);
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("FoodDiaryApp/1.0");
+});
 
-
-//Swagger
+// Swagger
 builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
@@ -41,7 +55,6 @@ builder.Services.AddSwaggerGen(options =>
         Description = "API для сервиса-дневника питания."
     });
 
-    //Определяем схему безопасности
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Name = "Authorization",
@@ -61,10 +74,7 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-
-
-
-//
+// Аутентификация
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -84,9 +94,7 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-
-
-//создание политики безопасности для следующих лаб
+// CORS (разрешаем запросы с фронтенда на Netlify и локального Vite)
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
@@ -95,43 +103,42 @@ builder.Services.AddCors(options =>
     });
 });
 
+// В контейнере/Amvera слушаем 8080, локально не ломаем launchSettings.json
+if (!builder.Environment.IsDevelopment()
+    && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ASPNETCORE_URLS"))
+    && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ASPNETCORE_HTTP_PORTS")))
+{
+    builder.WebHost.UseUrls("http://0.0.0.0:8080");
+}
 
+var app = builder.Build();
 
-builder.WebHost.UseUrls("http://0.0.0.0:8080");
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler(errorApp =>
+    {
+        errorApp.Run(async context =>
+        {
+            context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+            context.Response.ContentType = "application/json; charset=utf-8";
+            await context.Response.WriteAsJsonAsync(new
+            {
+                message = "Внутренняя ошибка сервера. Попробуйте позже."
+            });
+        });
+    });
+}
 
-
-//сборка
-var app  = builder.Build();
-
-AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
-
-
-
-
-
-//автомиграция
-// using (var scope = app.Services.CreateScope())
-// {
-//     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-//     dbContext.Database.Migrate();
-// }
-
-//middleware 
 app.UseCors("AllowAll");
 
-//swagger
 app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
     c.SwaggerEndpoint("/swagger/v1/swagger.json", "FoodDiary API v1");
 });
 
-//app.UseHttpsRedirection();
-
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 
-//запуск
 app.Run();
-

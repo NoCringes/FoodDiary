@@ -1,11 +1,11 @@
 ﻿using FoodDiary.Data;
 using FoodDiary.DTOs;
+using FoodDiary.Extensions;
 using FoodDiary.Models;
 using FoodDiary.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Security.Claims;
 
 namespace FoodDiary.Controllers
 {
@@ -25,28 +25,32 @@ namespace FoodDiary.Controllers
 
         // GET: api/profile
         [HttpGet]
-        public async Task<ActionResult<Profile>> GetProfile()
+        public async Task<ActionResult<ProfileResponseDto>> GetProfile()
         {
-            var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value); // Берем из токена
+            if (!User.TryGetUserId(out var userId))
+                return Unauthorized(new { message = "Некорректный токен авторизации" });
 
             var profile = await _context.Profile.FirstOrDefaultAsync(p => p.UserId == userId);
+            if (profile == null)
+                return NotFound(new { message = "Профиль не найден" });
 
-            if (profile == null) return NotFound("Профиль не найден");
-
-            return Ok(profile);
+            return Ok(ToDto(profile));
         }
 
         // POST: api/profile (Создание)
         [HttpPost]
-        public async Task<ActionResult<Profile>> CreateProfile([FromBody] ProfileDto request)
+        public async Task<ActionResult<ProfileResponseDto>> CreateProfile([FromBody] ProfileDto request)
         {
-            var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value); // Берем из токена
+            if (!User.TryGetUserId(out var userId))
+                return Unauthorized(new { message = "Некорректный токен авторизации" });
 
-            // Проверять userExists больше не нужно, так как токен уже подтвердил, что юзер есть
+            var userExists = await _context.User.AnyAsync(u => u.Id == userId);
+            if (!userExists)
+                return Unauthorized(new { message = "Пользователь не найден" });
 
             var profileExists = await _context.Profile.AnyAsync(p => p.UserId == userId);
-
-            if (profileExists) return BadRequest("Профиль уже существует. Используйте PUT для обновления.");
+            if (profileExists)
+                return BadRequest(new { message = "Профиль уже существует. Используйте PUT для обновления." });
 
             var profile = new Profile
             {
@@ -54,46 +58,50 @@ namespace FoodDiary.Controllers
                 Weight = request.Weight,
                 Height = request.Height,
                 Age = request.Age,
-                Gender = request.Gender,
-                Goal = request.Goal,
+                Gender = request.Gender.Trim().ToLowerInvariant(),
+                Goal = request.Goal.Trim().ToLowerInvariant(),
                 ActivityLevel = request.ActivityLevel
             };
 
             _context.Profile.Add(profile);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction(nameof(GetProfile), null, profile);
+            return CreatedAtAction(nameof(GetProfile), null, ToDto(profile));
         }
 
         // PUT: api/profile (Обновление)
         [HttpPut]
-        public async Task<IActionResult> UpdateProfile([FromBody] ProfileDto request)
+        public async Task<ActionResult<ProfileResponseDto>> UpdateProfile([FromBody] ProfileDto request)
         {
-            var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value); // Берем из токена
+            if (!User.TryGetUserId(out var userId))
+                return Unauthorized(new { message = "Некорректный токен авторизации" });
 
             var profile = await _context.Profile.FirstOrDefaultAsync(p => p.UserId == userId);
-            if (profile == null) return NotFound("Профиль не найден. Используйте POST для создания.");
+            if (profile == null)
+                return NotFound(new { message = "Профиль не найден. Используйте POST для создания." });
 
             profile.Weight = request.Weight;
             profile.Height = request.Height;
             profile.Age = request.Age;
-            profile.Gender = request.Gender;
-            profile.Goal = request.Goal;
+            profile.Gender = request.Gender.Trim().ToLowerInvariant();
+            profile.Goal = request.Goal.Trim().ToLowerInvariant();
             profile.ActivityLevel = request.ActivityLevel;
 
             await _context.SaveChangesAsync();
 
-            return NoContent();
+            return Ok(ToDto(profile));
         }
 
         // DELETE: api/profile (Удаление)
         [HttpDelete]
         public async Task<IActionResult> DeleteProfile()
         {
-            var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value); // Берем из токена
+            if (!User.TryGetUserId(out var userId))
+                return Unauthorized(new { message = "Некорректный токен авторизации" });
 
             var profile = await _context.Profile.FirstOrDefaultAsync(p => p.UserId == userId);
-            if (profile == null) return NotFound("Профиль не найден");
+            if (profile == null)
+                return NotFound(new { message = "Профиль не найден" });
 
             _context.Profile.Remove(profile);
             await _context.SaveChangesAsync();
@@ -105,13 +113,27 @@ namespace FoodDiary.Controllers
         [HttpGet("norm")]
         public async Task<ActionResult<NutritionNormDto>> GetNorm()
         {
-            var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value); // Берем из токена
+            if (!User.TryGetUserId(out var userId))
+                return Unauthorized(new { message = "Некорректный токен авторизации" });
 
             var profile = await _context.Profile.FirstOrDefaultAsync(p => p.UserId == userId);
-            if (profile == null) return NotFound("Сначала заполните профиль");
+            if (profile == null)
+                return NotFound(new { message = "Сначала заполните профиль" });
 
             var norm = _calculatorService.CalculateNorm(profile);
             return Ok(norm);
         }
+
+        private static ProfileResponseDto ToDto(Profile profile) => new()
+        {
+            Id = profile.Id,
+            UserId = profile.UserId,
+            Weight = profile.Weight,
+            Height = profile.Height,
+            Age = profile.Age,
+            Gender = profile.Gender,
+            Goal = profile.Goal,
+            ActivityLevel = profile.ActivityLevel
+        };
     }
 }

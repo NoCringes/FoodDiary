@@ -14,24 +14,26 @@ namespace FoodDiary.Services
         private readonly AppDbContext _context;
         private readonly IConfiguration _configuration;
 
-        public AuthService(AppDbContext context, IConfiguration configuration) 
+        public AuthService(AppDbContext context, IConfiguration configuration)
         {
             _context = context;
             _configuration = configuration;
         }
 
-        public async Task<bool> RegisterAsync(RegisterRequest request) 
+        public async Task<bool> RegisterAsync(RegisterRequest request)
         {
-            var existingUser = await _context.User.FirstOrDefaultAsync(u => u.Email == request.Email);
+            var normalizedEmail = request.Email.Trim().ToLowerInvariant();
+            var existingUser = await _context.User
+                .FirstOrDefaultAsync(u => u.Email.ToLower() == normalizedEmail);
 
-            if (existingUser != null) 
+            if (existingUser != null)
             {
                 return false;
             }
 
             var newUser = new User
             {
-                Email = request.Email,
+                Email = normalizedEmail,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password)
             };
 
@@ -41,30 +43,36 @@ namespace FoodDiary.Services
         }
 
         public async Task<string?> LoginAsync(LoginRequest request)
-        { 
-            var user = await _context.User.FirstOrDefaultAsync(u => u.Email == request.Email);
+        {
+            var normalizedEmail = request.Email.Trim().ToLowerInvariant();
+            var user = await _context.User
+                .FirstOrDefaultAsync(u => u.Email.ToLower() == normalizedEmail);
 
-            if (user == null) 
+            if (user == null)
             {
                 return null;
             }
 
             bool isPasswordValid = BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash);
 
-            if (!isPasswordValid) 
+            if (!isPasswordValid)
             {
                 return null;
             }
 
-            return GenerateJwtToken(user);    
-
+            return GenerateJwtToken(user);
         }
 
-        private string GenerateJwtToken(User user) 
+        private string GenerateJwtToken(User user)
         {
-            var jwtSettign = _configuration.GetSection("Jwt");
-            var key = Encoding.ASCII.GetBytes(jwtSettign["Key"]!);
+            var jwtSettings = _configuration.GetSection("Jwt");
+            var jwtKey = jwtSettings["Key"];
+            if (string.IsNullOrWhiteSpace(jwtKey))
+            {
+                throw new InvalidOperationException("JWT signing key is not configured.");
+            }
 
+            var key = Encoding.UTF8.GetBytes(jwtKey);
             var tokenHandler = new JwtSecurityTokenHandler();
             var tokenDescriptor = new SecurityTokenDescriptor
             {
@@ -74,16 +82,13 @@ namespace FoodDiary.Services
                     new Claim(ClaimTypes.Email, user.Email)
                 }),
                 Expires = DateTime.UtcNow.AddDays(7),
-                Issuer = jwtSettign["Issuer"],
-                Audience = jwtSettign["Audience"],
+                Issuer = jwtSettings["Issuer"],
+                Audience = jwtSettings["Audience"],
                 SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
             };
 
             var token = tokenHandler.CreateToken(tokenDescriptor);
-
             return tokenHandler.WriteToken(token);
-
-
         }
     }
 }

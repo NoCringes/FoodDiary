@@ -1,28 +1,46 @@
-# FoodDiary API
+# FoodDiary — Дневник питания и контроля КБЖУ
 
 ## Назначение
-Сервис-дневник питания для людей, следящих за своим здоровьем. Помогает автоматически рассчитывать КБЖУ, вести учет съеденного и отслеживать прогресс.
+Веб-платформа для учёта питания и контроля КБЖУ. Помогает автоматически рассчитывать суточную норму калорий и макронутриентов, искать продукты через внешнюю базу Open Food Facts с кэшированием в PostgreSQL, вести дневник приёмов пищи и анализировать статистику по дням.
 
-## Решаемая задача
-Ручной подсчет калорий утомителен. Сервис автоматизирует этот процесс: пользователь записывает съеденное, а система сама пересчитывает пищевую ценность под порцию и строит графики.
-
-## Основные функции
-- **Аутентификация (JWT):** Регистрация и вход с хешированием паролей (BCrypt).
-- **Профиль:** Хранение веса, роста, возраста и цели (похудение/набор/поддержание).
-- **Калькулятор КБЖУ:** Расчет суточной нормы по формуле Миффлина-Сан Жеора с корректировкой на цель.
-- **Дневник питания:** Полный CRUD записей о приемах пищи с автоматическим пересчетом.
-- **Аналитика:** Агрегация данных для графиков (калории по дням, баланс БЖУ).
+## Основные возможности
+- **Аутентификация (JWT + BCrypt):** регистрация и вход пользователей.
+- **Профиль и норма КБЖУ:** хранение параметров пользователя (вес, рост, возраст, пол, цель, уровень активности) и расчёт суточной нормы по формуле Миффлина-Сан Жеора.
+- **Поиск продуктов и кэширование:** поиск в локальном кэше PostgreSQL с автоматическим обращением к **Open Food Facts API** при отсутствии данных и отображением источника ответа (`cache` / `openfoodfacts`).
+- **Калькулятор порции и дневник питания:** пересчёт КБЖУ под произвольный вес порции, добавление, редактирование веса и удаление записей за выбранную дату.
+- **Аналитика:** графики динамики калорий по дням относительно суточной нормы и баланс БЖУ за выбранный период.
 
 ## Технологии
-- **Платформа:** ASP.NET Core (.NET 10)
-- **База данных:** PostgreSQL (Entity Framework Core)
-- **Безопасность:** JWT Bearer, BCrypt
-- **Документация:** Swagger (OpenAPI)
+- **Backend:** ASP.NET Core (.NET 10), Entity Framework Core, PostgreSQL, JWT Bearer, BCrypt, Swagger (OpenAPI).
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Recharts, Lucide Icons.
+- **Инфраструктура:** Docker, Amvera (Backend + PostgreSQL), Netlify (Frontend).
 
-## Развертывание
-1. Клонируйте репозиторий.
-2. Настройте строку подключения в `appsettings.json`.
-3. Выполните `dotnet ef database update` для создания таблиц.
-4. Запустите `dotnet run`.
+## Локальный запуск
 
-**Ссылка на развернутый сервис (Amvera):** [https://fooddiary-karasenko-daniil.msk1.amvera.tech](https://fooddiary-karasenko-daniil.msk1.amvera.tech)
+### 1. Backend
+1. Настройте строку подключения к PostgreSQL в `FoodDiary/FoodDiary/appsettings.Development.json` (или через `dotnet user-secrets`).
+2. Примените миграции:
+   ```bash
+   dotnet ef database update --project FoodDiary/FoodDiary/FoodDiary.csproj
+   ```
+3. Запустите API:
+   ```bash
+   dotnet run --project FoodDiary/FoodDiary/FoodDiary.csproj
+   ```
+
+### 2. Frontend
+1. Перейдите в папку `frontend`:
+   ```bash
+   cd frontend
+   npm install
+   ```
+2. При необходимости создайте `frontend/.env.local` (см. `frontend/.env.example`) с адресом локального API, например `VITE_API_URL=http://localhost:5254/api`.
+3. Запустите dev-сервер:
+   ```bash
+   npm run dev
+   ```
+
+## Развёртывание
+- **Backend (Amvera):** [https://fooddiary-karasenko-daniil.msk1.amvera.tech](https://fooddiary-karasenko-daniil.msk1.amvera.tech)
+- **Swagger:** [https://fooddiary-karasenko-daniil.msk1.amvera.tech/swagger](https://fooddiary-karasenko-daniil.msk1.amvera.tech/swagger)
+- **Frontend (Netlify):** настроен через корневой `netlify.toml` (`base = "frontend"`, `command = "npm run build"`, `publish = "dist"`).
